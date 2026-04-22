@@ -35,38 +35,124 @@ service github:IssuesService on githubListener {
     }
 
     remote function onAssigned(github:IssuesEvent payload) returns error? {
-        github:User assignee = <github:User>payload.assignee;
-        log:printInfo("Issue assigned",
-                repo = payload.repository.full_name,
-                number = payload.issue.number,
-                assignee = assignee.login
-        );
+        github:User? assignee = payload.assignee;
+        if assignee is github:User {
+            log:printInfo("Issue assigned",
+                    repo = payload.repository.full_name,
+                    number = payload.issue.number,
+                    assignee = assignee.login
+            );
+        }
     }
 
     remote function onUnassigned(github:IssuesEvent payload) returns error? {
-        github:User assignee = <github:User>payload.assignee;
-        log:printInfo("Issue unassigned",
-                repo = payload.repository.full_name,
-                number = payload.issue.number,
-                assignee = assignee.login
-        );
+        github:User? assignee = payload.assignee;
+        if assignee is github:User {
+            log:printInfo("Issue unassigned",
+                    repo = payload.repository.full_name,
+                    number = payload.issue.number,
+                    assignee = assignee.login
+            );
+        }
     }
 
     remote function onLabeled(github:IssuesEvent payload) returns error? {
-        github:Label label = <github:Label>payload.label;
-        log:printInfo("Issue labeled",
-                repo = payload.repository.full_name,
-                number = payload.issue.number,
-                label = label.name
-        );
+        github:Label? label = payload.label;
+        if label is github:Label {
+            log:printInfo("Issue labeled",
+                    repo = payload.repository.full_name,
+                    number = payload.issue.number,
+                    label = label.name
+            );
+        }
     }
 
     remote function onUnlabeled(github:IssuesEvent payload) returns error? {
-        github:Label label = <github:Label>payload.label;
-        log:printInfo("Issue unlabeled",
+        github:Label? label = payload.label;
+        if label is github:Label {
+            log:printInfo("Issue unlabeled",
+                    repo = payload.repository.full_name,
+                    number = payload.issue.number,
+                    label = label.name
+            );
+        }
+    }
+
+    remote function onEdited(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue edited",
                 repo = payload.repository.full_name,
                 number = payload.issue.number,
-                label = label.name
+                title = payload.issue.title
+        );
+    }
+
+    remote function onDeleted(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue deleted",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onTransferred(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue transferred",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onPinned(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue pinned",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onUnpinned(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue unpinned",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onLocked(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue locked",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onUnlocked(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue unlocked",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onMilestoned(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue milestoned",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onDemilestoned(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue demilestoned",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onTyped(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue typed",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
+        );
+    }
+
+    remote function onUntyped(github:IssuesEvent payload) returns error? {
+        log:printInfo("Issue untyped",
+                repo = payload.repository.full_name,
+                number = payload.issue.number
         );
     }
 }
@@ -94,6 +180,22 @@ service github:IssueCommentService on githubListener {
 
     remote function onDeleted(github:IssueCommentEvent payload) returns error? {
         log:printInfo("Issue comment deleted",
+                repo = payload.repository.full_name,
+                issueNumber = payload.issue.number,
+                commentId = payload.comment.id
+        );
+    }
+
+    remote function onPinned(github:IssueCommentEvent payload) returns error? {
+        log:printInfo("Issue comment pinned",
+                repo = payload.repository.full_name,
+                issueNumber = payload.issue.number,
+                commentId = payload.comment.id
+        );
+    }
+
+    remote function onUnpinned(github:IssueCommentEvent payload) returns error? {
+        log:printInfo("Issue comment unpinned",
                 repo = payload.repository.full_name,
                 issueNumber = payload.issue.number,
                 commentId = payload.comment.id
@@ -133,57 +235,69 @@ service github:PullRequestService on githubListener {
     }
 
     remote function onAssigned(github:PullRequestEvent payload) returns error? {
-        github:User assignee = <github:User>payload.assignee;
-        log:printInfo("Pull request assigned",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                assignee = assignee.login
-        );
+        github:User? assignee = payload.assignee;
+        if assignee is github:User {
+            log:printInfo("Pull request assigned",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    assignee = assignee.login
+            );
+        }
     }
 
     remote function onUnassigned(github:PullRequestEvent payload) returns error? {
-        github:User assignee = <github:User>payload.assignee;
-        log:printInfo("Pull request unassigned",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                assignee = assignee.login
-        );
+        github:User? assignee = payload.assignee;
+        if assignee is github:User {
+            log:printInfo("Pull request unassigned",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    assignee = assignee.login
+            );
+        }
     }
 
     remote function onReviewRequested(github:PullRequestEvent payload) returns error? {
-        github:User reviewer = <github:User>payload.requested_reviewer;
-        log:printInfo("Pull request review requested",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                reviewer = reviewer.login
-        );
+        github:User? reviewer = payload.requested_reviewer;
+        if reviewer is github:User {
+            log:printInfo("Pull request review requested",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    reviewer = reviewer.login
+            );
+        }
     }
 
     remote function onReviewRequestRemoved(github:PullRequestEvent payload) returns error? {
-        github:User reviewer = <github:User>payload.requested_reviewer;
-        log:printInfo("Pull request review request removed",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                reviewer = reviewer.login
-        );
+        github:User? reviewer = payload.requested_reviewer;
+        if reviewer is github:User {
+            log:printInfo("Pull request review request removed",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    reviewer = reviewer.login
+            );
+        }
     }
 
     remote function onLabeled(github:PullRequestEvent payload) returns error? {
-        github:Label label = <github:Label>payload.label;
-        log:printInfo("Pull request labeled",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                label = label.name
-        );
+        github:Label? label = payload.label;
+        if label is github:Label {
+            log:printInfo("Pull request labeled",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    label = label.name
+            );
+        }
     }
 
     remote function onUnlabeled(github:PullRequestEvent payload) returns error? {
-        github:Label label = <github:Label>payload.label;
-        log:printInfo("Pull request unlabeled",
-                repo = payload.repository.full_name,
-                number = payload.number,
-                label = label.name
-        );
+        github:Label? label = payload.label;
+        if label is github:Label {
+            log:printInfo("Pull request unlabeled",
+                    repo = payload.repository.full_name,
+                    number = payload.number,
+                    label = label.name
+            );
+        }
     }
 
     remote function onEdited(github:PullRequestEvent payload) returns error? {
@@ -191,6 +305,83 @@ service github:PullRequestService on githubListener {
                 repo = payload.repository.full_name,
                 number = payload.number,
                 title = payload.pull_request.title
+        );
+    }
+
+    remote function onSynchronize(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request synchronized",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onEnqueued(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request enqueued",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onDequeued(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request dequeued",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onReadyForReview(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request ready for review",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onConvertedToDraft(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request converted to draft",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onLocked(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request locked",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onUnlocked(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request unlocked",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onAutoMergeEnabled(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request auto-merge enabled",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onAutoMergeDisabled(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request auto-merge disabled",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onMilestoned(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request milestoned",
+                repo = payload.repository.full_name,
+                number = payload.number
+        );
+    }
+
+    remote function onDemilestoned(github:PullRequestEvent payload) returns error? {
+        log:printInfo("Pull request demilestoned",
+                repo = payload.repository.full_name,
+                number = payload.number
         );
     }
 }
@@ -277,7 +468,7 @@ service github:ReleaseService on githubListener {
         log:printInfo("Release published",
                 repo = payload.repository.full_name,
                 tag = payload.release.tag_name,
-                name = payload.release.name ?: payload.release.tag_name
+                name = payload.release.name
         );
     }
 
@@ -309,7 +500,7 @@ service github:ReleaseService on githubListener {
         );
     }
 
-    remote function onPreReleased(github:ReleaseEvent payload) returns error? {
+    remote function onPrereleased(github:ReleaseEvent payload) returns error? {
         log:printInfo("Pre-release published",
                 repo = payload.repository.full_name,
                 tag = payload.release.tag_name
